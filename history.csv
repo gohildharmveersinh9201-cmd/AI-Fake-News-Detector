@@ -1,0 +1,11 @@
+timestamp,news_text,prediction,confidence
+2026-06-28 12:36:10,"Scientists confirm drinking three cups of coffee every hour makes people live to 200 years old.
+
+Government secretly installs invisible mind-control chips in all street lights.
+
+NASA discovers a hidde",FAKE,55.00
+2026-06-28 12:36:27,"The city council approved a new public park after months of public consultation.
+
+Scientists published a peer-reviewed study on coral reef restoration techniques.
+
+The national weather department issu",REAL,59.62

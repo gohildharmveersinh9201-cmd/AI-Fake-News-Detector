@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fake News Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="13" stroke="#6366f1" stroke-width="2"/>
+              <path d="M9 14l4 4 6-7" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="logo-text">FakeShield <span class="logo-ai">AI</span></span>
+        </div>
+        <nav class="nav">
+          <a href="#detector" class="nav-link">Detector</a>
+          <a href="#how-it-works" class="nav-link">How it works</a>
+          <a href="#history" class="nav-link">History</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Powered by Machine Learning</div>
+      <h1 class="hero-title">Detect Fake News <br/><span class="gradient-text">Instantly with AI</span></h1>
+      <p class="hero-subtitle">Paste any news headline or article below. Our TF-IDF + Passive Aggressive Classifier model will analyse it and predict whether it's real or fabricated.</p>
+    </div>
+  </section>
+
+  <!-- Detector Card -->
+  <section class="section" id="detector">
+    <div class="container">
+      <div class="card detector-card">
+        <div class="card-header">
+          <h2 class="card-title">News Analyser</h2>
+          <div class="model-badge">TF-IDF + PAC Model &nbsp;•&nbsp; 95% Accuracy</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Paste your news text here</label>
+          <textarea id="news-input" class="textarea" rows="6"
+            placeholder="Paste a news headline or article here... (minimum 20 characters)"></textarea>
+          <div class="char-count"><span id="word-count">0</span> words</div>
+        </div>
+
+        <div class="form-actions">
+          <button id="detect-btn" class="btn btn-primary" onclick="detectNews()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="white" stroke-width="1.5"/><path d="M5 8l2.5 2.5L11 5.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Analyse News
+          </button>
+          <button class="btn btn-secondary" onclick="clearInput()">Clear</button>
+          <button class="btn btn-secondary" onclick="loadSample()">Load sample</button>
+        </div>
+
+        <!-- Result -->
+        <div id="result-section" class="result-section hidden">
+          <div id="result-card" class="result-card">
+            <div class="result-icon-wrap">
+              <div id="result-icon" class="result-icon"></div>
+            </div>
+            <div class="result-body">
+              <div id="result-label" class="result-label"></div>
+              <div id="result-desc" class="result-desc"></div>
+            </div>
+            <div class="result-confidence">
+              <div class="conf-label">Confidence</div>
+              <div id="conf-value" class="conf-value"></div>
+              <div class="conf-bar-bg">
+                <div id="conf-bar" class="conf-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="loader hidden">
+          <div class="spinner"></div>
+          <span>Analysing with AI...</span>
+        </div>
+
+        <!-- Error -->
+        <div id="error-msg" class="error-msg hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total analysed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value fake-color" id="stat-fake">0</div>
+          <div class="stat-label">Fake detected</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value real-color" id="stat-real">0</div>
+          <div class="stat-label">Real verified</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value accent-color">95%</div>
+          <div class="stat-label">Model accuracy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Text input</h3>
+          <p class="step-desc">You paste any news headline or full article into the text box for analysis.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3 class="step-title">TF-IDF vectorisation</h3>
+          <p class="step-desc">The text is converted into numerical features using Term Frequency–Inverse Document Frequency with bigrams.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3 class="step-title">PAC classification</h3>
+          <p class="step-desc">A Passive Aggressive Classifier trained on labelled news data predicts REAL or FAKE with a confidence score.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3 class="step-title">Result + history</h3>
+          <p class="step-desc">The verdict is shown instantly and saved to <code>history.csv</code> for review and retraining.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="section" id="history">
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent predictions</h2>
+          <button class="btn btn-secondary btn-sm" onclick="loadHistory()">Refresh</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="history-empty">No predictions yet. Analyse some news to see history here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>FakeShield AI &nbsp;•&nbsp; Built with Flask, scikit-learn &amp; TF-IDF &nbsp;•&nbsp; Internship Project</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
